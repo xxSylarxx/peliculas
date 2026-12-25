@@ -265,6 +265,21 @@ body {
     }
 }
 
+/* Globo de tiempo al arrastrar la barra de progreso */
+.seek-tooltip {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #dc3545;
+    color: #fff;
+    font: bold 1rem monospace;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+}
+
 /* Custom Range Input Styling */
 .custom-range {
     -webkit-appearance: none;
@@ -594,4 +609,45 @@ body {
         max-height: none !important;
         opacity: 1;
     }
+}
+
+/* En celular se oculta la barra de volumen, y tambien su porcentaje */
+@media (max-width: 575px) {
+    #volume-value {
+        display: none;
+    }
+}
+
+/* Titulo arriba a la izquierda, visible cuando lo estan los controles */
+.video-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 14px 24px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.video-wrapper:hover .video-title {
+    opacity: 1;
+}
+
+@media (max-width: 991px) {
+    .video-title {
+        opacity: 1;
+        font-size: 0.85rem;
+    }
+}
+
+.video-wrapper.idle .video-title {
+    opacity: 0;
 }

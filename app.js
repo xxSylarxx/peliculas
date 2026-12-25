@@ -175,11 +175,26 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update Fill immediately while dragging
             const value = seekBar.value;
             seekBar.style.backgroundSize = `${value}% 100%`;
+
+            // Globo con el tiempo encima del dedo
+            if (!isNaN(mainVideo.duration)) {
+                currentTimeEl.textContent = formatTime(time);
+                seekTooltip.textContent = formatTime(time);
+                seekTooltip.style.left = `clamp(30px, ${value}%, calc(100% - 30px))`;
+                seekTooltip.classList.remove('d-none');
+            }
+        });
+
+        // Ocultar el globo al soltar
+        const seekTooltip = document.getElementById('seek-tooltip');
+        ['change', 'pointerup', 'pointercancel', 'touchend', 'blur'].forEach(evt => {
+            seekBar.addEventListener(evt, () => seekTooltip.classList.add('d-none'));
         });
 
         // Volume Control
         volumeBar.addEventListener('input', () => {
             mainVideo.volume = volumeBar.value;
+            mainVideo.muted = false; // mover la barra quita el silencio
             updateVolumeIcon();
         });
 
@@ -187,6 +202,16 @@ document.addEventListener('DOMContentLoaded', () => {
             mainVideo.muted = !mainVideo.muted;
             updateVolumeIcon();
         });
+
+        // Color de la barra y porcentaje segun el volumen actual
+        function updateVolumeBar() {
+            const percent = mainVideo.muted ? 0 : Math.round(mainVideo.volume * 100);
+            volumeBar.value = percent / 100; // la perilla sigue al color
+            volumeBar.style.backgroundSize = `${percent}% 100%`;
+            document.getElementById('volume-value').textContent = `${percent}%`;
+        }
+        mainVideo.addEventListener('volumechange', updateVolumeBar);
+        updateVolumeBar();
 
         function updateVolumeIcon() {
             if (mainVideo.muted || mainVideo.volume === 0) {
@@ -271,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mainVideo.play().catch(e => console.log("Autoplay prevented:", e)); // Handle autoplay policies
 
             movieTitle.textContent = movie.title;
+            document.getElementById('video-title').textContent = movieTitle.textContent;
             movieDesc.textContent = movie.description;
             movieYear.textContent = movie.year;
             movieDuration.textContent = movie.duration;
@@ -282,6 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mainVideo.play().catch(e => console.log("Autoplay prevented:", e));
 
             movieTitle.textContent = `${movie.title} - ${chapter.title}`;
+            document.getElementById('video-title').textContent = movieTitle.textContent;
             movieDesc.textContent = movie.description;
             movieYear.textContent = movie.year;
             movieDuration.textContent = chapter.duration;

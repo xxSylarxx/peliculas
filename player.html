@@ -15,7 +15,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=5" />
   </head>
 
   <body class="bg-black">
@@ -139,13 +139,18 @@
               Tu navegador no soporta el elemento de video.
             </video>
 
+            <!-- Titulo sobre el video: aparece junto con los controles -->
+            <div id="video-title" class="video-title"></div>
+
             <!-- Custom Controls Overlay -->
             <div
               class="custom-controls position-absolute bottom-0 w-100 p-3"
               id="custom-controls"
             >
               <!-- Progress Bar -->
-              <div class="progress-container mb-2">
+              <div class="progress-container mb-2 position-relative">
+                <!-- Tiempo al que se va mientras se arrastra -->
+                <div id="seek-tooltip" class="seek-tooltip d-none"></div>
                 <input
                   type="range"
                   id="seek-bar"
@@ -197,6 +202,12 @@
                       max="1"
                       step="0.1"
                     />
+                    <span
+                      id="volume-value"
+                      class="text-white small font-monospace"
+                      style="min-width: 4ch"
+                      >100%</span
+                    >
                   </div>
 
                   <span class="text-white small font-monospace">
@@ -275,9 +286,9 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- App Data -->
-    <script src="data.js?v=2"></script>
+    <script src="data.js?v=5"></script>
     <!-- App Logic -->
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=5"></script>
 
     <!-- Botón flotante para donaciones (QR Yape/Ica) -->
 
