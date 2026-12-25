@@ -84,6 +84,24 @@ const movies = [
         description: "Un niño olvidado en casa por Navidad la defiende de dos ladrones.",
         year: 1990,
         duration: "1h 43 min"
+    },
+    {
+        id: 9,
+        title: "La Emperatriz Divorciada",
+        thumbnail: "./portadas/portada_emperatriz.png",
+        videoUrl: "./videos/emperatriz_divorciada/emperatriz01.mp4",
+        description: "Una emperatriz repudiada por su esposo decide volver a casarse con el rey de otro reino.",
+        year: 2026,
+        duration: "7 capítulos",
+        chapters: [
+            { title: "Capítulo 1", duration: "50 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz01.mp4" },
+            { title: "Capítulo 2", duration: "58 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz02.mp4" },
+            { title: "Capítulo 3", duration: "53 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz03_h264.mp4" },
+            { title: "Capítulo 4", duration: "52 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz04.mp4" },
+            { title: "Capítulo 5", duration: "47 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz05.mp4" },
+            { title: "Capítulo 6", duration: "43 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz06.mp4" },
+            { title: "Capítulo 8", duration: "54 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz08.mp4" }
+        ]
     }/*,
     {
         id: 3,
