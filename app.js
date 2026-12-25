@@ -277,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function loadChapter(movie, chapter, index) {
+            document.body.classList.remove('list-open'); // cierra la lista en celular
             mainVideo.src = chapter.videoUrl;
             mainVideo.play().catch(e => console.log("Autoplay prevented:", e));
 
@@ -419,6 +420,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     movieListContainer.appendChild(item);
                 });
             }
+        }
+
+        // Celular: la lista se abre a pantalla completa con "Ver mas"
+        const moreBtn = document.getElementById('more-btn');
+        const closeListBtn = document.getElementById('close-list-btn');
+
+        if (moreBtn && closeListBtn) {
+            moreBtn.querySelector('span').textContent =
+                currentMovie.chapters ? 'Ver más capítulos' : 'Ver más películas';
+
+            moreBtn.addEventListener('click', () => {
+                document.body.classList.add('list-open');
+                const active = movieListContainer.querySelector('.movie-list-item.active');
+                if (active) active.scrollIntoView({ block: 'center' });
+            });
+
+            closeListBtn.addEventListener('click', () => {
+                document.body.classList.remove('list-open');
+            });
         }
 
         // Toggle Chapter List on Mobile

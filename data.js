@@ -92,7 +92,7 @@ const movies = [
         videoUrl: "./videos/emperatriz_divorciada/emperatriz01.mp4",
         description: "Una emperatriz repudiada por su esposo decide volver a casarse con el rey de otro reino.",
         year: 2026,
-        duration: "7 capítulos",
+        duration: "8 capítulos",
         chapters: [
             { title: "Capítulo 1", duration: "50 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz01.mp4" },
             { title: "Capítulo 2", duration: "58 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz02.mp4" },
@@ -100,6 +100,7 @@ const movies = [
             { title: "Capítulo 4", duration: "52 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz04.mp4" },
             { title: "Capítulo 5", duration: "47 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz05.mp4" },
             { title: "Capítulo 6", duration: "43 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz06.mp4" },
+            { title: "Capítulo 7", duration: "49 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz07.mp4" },
             { title: "Capítulo 8", duration: "54 min", videoUrl: "./videos/emperatriz_divorciada/emperatriz08.mp4" }
         ]
     }/*,

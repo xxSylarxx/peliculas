@@ -220,6 +220,51 @@ body {
     cursor: none;
 }
 
+/* Los botones de 10 s y el tiempo no se parten en dos lineas */
+.custom-controls button,
+.custom-controls .font-monospace {
+    white-space: nowrap;
+}
+
+/* Celulares: controles compactos (el volumen se maneja con los botones del equipo) */
+@media (max-width: 575px) {
+    .custom-controls .gap-3 {
+        gap: 0.5rem !important;
+    }
+
+    .custom-controls button {
+        padding: 6px !important;
+    }
+
+    #volume-bar {
+        display: none;
+    }
+}
+
+/* Celulares angostos: menos margen y sin boton de silencio para que todo entre */
+@media (max-width: 420px) {
+    #custom-controls {
+        padding: 22px 8px 8px !important;
+    }
+
+    #custom-controls .gap-3,
+    #custom-controls .gap-2 {
+        gap: 2px !important;
+    }
+
+    /* El tiempo va arriba de la barra de progreso */
+    #custom-controls .font-monospace {
+        position: absolute;
+        top: 3px;
+        right: 8px;
+        font-size: 0.75rem;
+    }
+
+    #mute-btn {
+        display: none;
+    }
+}
+
 /* Custom Range Input Styling */
 .custom-range {
     -webkit-appearance: none;
@@ -462,9 +507,91 @@ body {
     .media-banner-container {
         padding: 1rem !important;
     }
-    .media-banner-container {
-        position:absolute;
-        width: 100%;
-        bottom:0;
+}
+
+/* Celular y tablet: la lista tiene su propio limite para que el banner no la aplaste */
+@media (max-width: 991px) {
+    .sidebar-container {
+        max-height: none;
+    }
+
+    #chapterListContainer {
+        max-height: 300px;
+    }
+}
+
+/* Los botones flotantes pasan al final de la pagina para no tapar nada */
+@media (max-width: 991px), (max-height: 500px) {
+    .social-float {
+        position: static !important;
+        flex-direction: row !important;
+        justify-content: center;
+        padding: 16px;
+    }
+}
+
+/* Celular en horizontal: el video ocupa justo el alto de la pantalla */
+@media (orientation: landscape) and (max-height: 500px) {
+    .video-wrapper {
+        aspect-ratio: auto;
+        height: 100vh;
+        height: 100dvh;
+        flex: none !important;
+    }
+
+    #main-video {
+        max-height: 100% !important;
+    }
+}
+/* Celular: Anterior y Siguiente en una fila; la lista se abre con "Ver mas" */
+@media (max-width: 767px) {
+    #chapter-navigation > div {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+    }
+
+    #chapter-navigation button {
+        flex: 1 1 0;
+        width: auto !important;
+        flex-direction: row !important;
+        justify-content: center;
+    }
+
+    .sidebar-container .list-title-bar,
+    .sidebar-container #chapterListContainer {
+        display: none !important;
+    }
+
+    body.list-open {
+        overflow: hidden;
+    }
+
+    body.list-open .sidebar-container {
+        position: fixed;
+        inset: 0;
+        z-index: 1080;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: none !important;
+    }
+
+    body.list-open .sidebar-container > :first-child,
+    body.list-open .media-banner-container,
+    body.list-open #toggleChapterList {
+        display: none !important;
+    }
+
+    body.list-open .list-title-bar {
+        display: flex !important;
+    }
+
+    body.list-open #close-list-btn {
+        display: inline-block !important;
+    }
+
+    body.list-open #chapterListContainer {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1;
     }
 }

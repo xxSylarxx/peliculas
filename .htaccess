@@ -1,0 +1,6 @@
+# El navegador debe verificar siempre si HTML, CSS y JS cambiaron (evita ver versiones viejas).
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|css|js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
