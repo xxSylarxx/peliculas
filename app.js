@@ -209,6 +209,43 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        // Adelantar / atrasar 10 segundos (botones y flechas del teclado)
+        function skip(seconds) {
+            if (isNaN(mainVideo.duration)) return;
+            const time = mainVideo.currentTime + seconds;
+            mainVideo.currentTime = Math.min(Math.max(time, 0), mainVideo.duration);
+            showControls();
+        }
+
+        document.getElementById('rewind-btn').addEventListener('click', () => skip(-10));
+        document.getElementById('forward-btn').addEventListener('click', () => skip(10));
+
+        document.addEventListener('keydown', (e) => {
+            // Las barras de progreso y volumen ya usan las flechas
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                skip(e.key === 'ArrowLeft' ? -10 : 10);
+            }
+        });
+
+        // Ocultar la barra y el cursor tras 3 segundos sin actividad
+        let idleTimer;
+
+        function showControls() {
+            videoContainer.classList.remove('idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                if (!mainVideo.paused) videoContainer.classList.add('idle');
+            }, 3000);
+        }
+
+        ['mousemove', 'mousedown', 'touchstart', 'input'].forEach(evt => {
+            videoContainer.addEventListener(evt, showControls);
+        });
+        mainVideo.addEventListener('play', showControls);
+        mainVideo.addEventListener('pause', showControls);
+
         // Helper: Format Time
         function formatTime(seconds) {
             const minutes = Math.floor(seconds / 60);
@@ -218,6 +255,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function loadMovie(movie) {
             mainVideo.src = movie.videoUrl;
+
+            // Subtitulos (opcional): reemplaza los de la pelicula anterior
+            mainVideo.querySelectorAll('track').forEach(track => track.remove());
+            if (movie.subtitles) {
+                const track = document.createElement('track');
+                track.kind = 'subtitles';
+                track.srclang = 'es';
+                track.label = 'Español';
+                track.src = movie.subtitles;
+                track.default = true;
+                mainVideo.appendChild(track);
+            }
+
             mainVideo.play().catch(e => console.log("Autoplay prevented:", e)); // Handle autoplay policies
 
             movieTitle.textContent = movie.title;

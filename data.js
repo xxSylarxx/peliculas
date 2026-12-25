@@ -1,4 +1,5 @@
 const movies = [
+    /* Stranger Things y Zootopia 2: comentadas porque no estan sus videos
     {
         id: 1,
         title: "Cosas Extrañas (Pongo este titulo para que no lo reporten)",
@@ -54,6 +55,35 @@ const movies = [
         description: "Zootopia2",
         year: 2025,
         duration: "1h 30 min"
+    },
+    */
+    {
+        id: 6,
+        title: "El Grinch",
+        thumbnail: "./portadas/portada_grinch.jpg",
+        videoUrl: "./videos/elgrinch.mp4",
+        description: "El Grinch planea robarse la Navidad.",
+        year: 2018,
+        duration: "1h 26 min"
+    },
+    {
+        id: 7,
+        title: "Klaus",
+        thumbnail: "./portadas/portada_klaus.jpg",
+        videoUrl: "./videos/KA1662AK.mp4",
+        subtitles: "./videos/KA1662AK.spa.3.vtt",
+        description: "Un cartero y un juguetero cambian un pueblo en guerra.",
+        year: 2019,
+        duration: "1h 38 min"
+    },
+    {
+        id: 8,
+        title: "Mi Pobre Angelito",
+        thumbnail: "./portadas/portada_angelito.jpg",
+        videoUrl: "./videos/P_MI_Pobre_Angelito_1990.mp4",
+        description: "Un niño olvidado en casa por Navidad la defiende de dos ladrones.",
+        year: 1990,
+        duration: "1h 43 min"
     }/*,
     {
         id: 3,

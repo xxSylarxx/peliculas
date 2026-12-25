@@ -154,6 +154,12 @@ body {
     background: #000;
 }
 
+/* En pantalla completa se anula el max-height: 80vh que trae el video en player.html */
+#video-container:fullscreen #main-video {
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
 .movie-details {
     min-height: 200px;
 }
@@ -201,6 +207,17 @@ body {
 
 .video-wrapper:hover .custom-controls {
     opacity: 1;
+}
+
+/* Sin actividad: se ocultan la barra y el cursor */
+.video-wrapper.idle .custom-controls {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-wrapper.idle,
+.video-wrapper.idle #main-video {
+    cursor: none;
 }
 
 /* Custom Range Input Styling */
