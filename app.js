@@ -114,14 +114,49 @@ document.addEventListener('DOMContentLoaded', () => {
         // Find current movie or default to first
         let currentMovie = movies.find(m => m.id === movieId) || movies[0];
 
+        // Recordar capitulo y minuto en este equipo (sobrevive a recargar la pagina)
+        const storageKey = `cinestream-${currentMovie.id}`;
+        let currentUrl = '';
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+        } catch (e) { /* almacenamiento bloqueado: se empieza desde el inicio */ }
+
+        function savePosition(time) {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify({ url: currentUrl, time }));
+            } catch (e) { /* sin almacenamiento no se recuerda */ }
+        }
+
+        function resumeAt(url, time) {
+            mainVideo.addEventListener('loadedmetadata', () => {
+                // Si ya cambio de video, o estaba casi al final, se empieza desde cero
+                if (currentUrl === url && time < mainVideo.duration - 30) {
+                    mainVideo.currentTime = time;
+                }
+            }, { once: true });
+        }
+
+        mainVideo.addEventListener('timeupdate', () => {
+            if (mainVideo.currentTime > 5) savePosition(mainVideo.currentTime);
+        });
+
         // Load initial movie
+        const resume = { ...saved };
+
         if (currentMovie.chapters && currentMovie.chapters.length > 0) {
-            currentChapterIndex = 0;
-            loadChapter(currentMovie, currentMovie.chapters[0], 0);
+            const found = currentMovie.chapters.findIndex(c => c.videoUrl === resume.url);
+            currentChapterIndex = Math.max(found, 0);
+            loadChapter(currentMovie, currentMovie.chapters[currentChapterIndex], currentChapterIndex);
             setupChapterNavigation();
         } else {
             loadMovie(currentMovie);
             hideChapterNavigation();
+        }
+
+        if (resume.url === currentUrl && resume.time > 5) {
+            savePosition(resume.time);
+            resumeAt(currentUrl, resume.time);
         }
 
         // Render Sidebar List
@@ -280,6 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function loadMovie(movie) {
             mainVideo.src = movie.videoUrl;
+            currentUrl = movie.videoUrl;
 
             // Subtitulos (opcional): reemplaza los de la pelicula anterior
             mainVideo.querySelectorAll('track').forEach(track => track.remove());
@@ -305,6 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
         function loadChapter(movie, chapter, index) {
             document.body.classList.remove('list-open'); // cierra la lista en celular
             mainVideo.src = chapter.videoUrl;
+            currentUrl = chapter.videoUrl;
+            savePosition(0); // recuerda el capitulo elegido aunque aun no avance
             mainVideo.play().catch(e => console.log("Autoplay prevented:", e));
 
             movieTitle.textContent = `${movie.title} - ${chapter.title}`;
@@ -403,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentMovie.chapters.forEach((chapter, index) => {
                     const item = document.createElement('a');
                     item.href = '#';
-                    item.className = `list-group-item list-group-item-action bg-transparent text-white movie-list-item d-flex align-items-center p-2 ${index === 0 ? 'active' : ''}`;
+                    item.className = `list-group-item list-group-item-action bg-transparent text-white movie-list-item d-flex align-items-center p-2 ${index === currentChapterIndex ? 'active' : ''}`;
 
                     item.innerHTML = `
                         <div class="me-3 d-flex align-items-center justify-content-center bg-secondary rounded" style="width: 40px; height: 40px;">
